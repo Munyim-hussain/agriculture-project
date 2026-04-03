@@ -2,102 +2,101 @@
 
 {% block body %}
 <!-- Page Header -->
-<div class="page-header">
-	<div class="container">
-		<h1 data-aos="fade-up">
-			<i class="fas fa-flask me-3"></i>Soil Optimizer
+<div class="page-header pb-4 pt-5 mt-4 border-bottom border-light" style="background-color: var(--surface-white);">
+	<div class="container position-relative z-1 text-center">
+		<h1 data-aos="fade-up" class="font-heading d-flex align-items-center justify-content-center gap-3">
+			<i class="fas fa-flask text-warning"></i> Soil Optimizer
 		</h1>
-		<p data-aos="fade-up" data-aos-delay="200">
-			Get precise fertilizer recommendations tailored to your soil's specific nutrient needs and crop requirements
+		<p class="text-muted mt-3 mx-auto" data-aos="fade-up" data-aos-delay="100" style="max-width: 600px;">
+			Input current soil nutrient data to receive precise synthetic or organic interventions tailored to your specific crop index.
 		</p>
 	</div>
 </div>
 
 <!-- Main Content -->
-<div class="container py-5">
+<div class="container py-5 position-relative z-1">
 	<div class="row justify-content-center">
 		<div class="col-lg-8">
 			<!-- Info Cards -->
-			<div class="row mb-5">
-				<div class="col-md-4 mb-3" data-aos="fade-up" data-aos-delay="100">
-					<div class="card-modern text-center p-3">
-						<i class="fas fa-vial text-warning fa-2x mb-2"></i>
-						<h6 class="fw-bold">NPK Analysis</h6>
-						<small class="text-muted">Precise nutrient requirement calculation</small>
+			<div class="row mb-5 g-4">
+				<div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+					<div class="premium-card text-center p-4 h-100">
+						<i class="fas fa-vial fs-2 mb-3 text-warning"></i>
+						<h6 class="font-heading text-dark fw-bold mb-2">NPK Tracking</h6>
+						<small class="text-muted d-block">Nitrogen, Phosphorous, Potassium</small>
 					</div>
 				</div>
-				<div class="col-md-4 mb-3" data-aos="fade-up" data-aos-delay="200">
-					<div class="card-modern text-center p-3">
-						<i class="fas fa-leaf text-success fa-2x mb-2"></i>
-						<h6 class="fw-bold">Crop-Specific</h6>
-						<small class="text-muted">Tailored for your chosen crop</small>
+				<div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+					<div class="premium-card text-center p-4 h-100">
+						<i class="fas fa-leaf text-primary-green fs-2 mb-3"></i>
+						<h6 class="font-heading text-dark fw-bold mb-2">Crop Specific</h6>
+						<small class="text-muted d-block">Dynamic thresholds per plant</small>
 					</div>
 				</div>
-				<div class="col-md-4 mb-3" data-aos="fade-up" data-aos-delay="300">
-					<div class="card-modern text-center p-3">
-						<i class="fas fa-dollar-sign text-info fa-2x mb-2"></i>
-						<h6 class="fw-bold">Cost Optimized</h6>
-						<small class="text-muted">Maximum efficiency, minimum cost</small>
+				<div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+					<div class="premium-card text-center p-4 h-100">
+						<i class="fas fa-chart-line fs-2 mb-3 text-primary"></i>
+						<h6 class="font-heading text-dark fw-bold mb-2">Cost Reduction</h6>
+						<small class="text-muted d-block">Eliminate over-fertilization</small>
 					</div>
 				</div>
 			</div>
 
-			<!-- Form -->
-			<div class="form-modern" data-aos="fade-up" data-aos-delay="400">
-				<div class="text-center mb-4">
-					<h3 class="text-gradient fw-bold">Soil Nutrient Analysis</h3>
-					<p class="text-muted">Enter your current soil nutrient levels and target crop for optimal fertilizer recommendations</p>
+			<!-- Input Matrix -->
+			<div class="premium-card p-4 p-lg-5" data-aos="fade-up" data-aos-delay="400">
+				<div class="text-center mb-5">
+					<h3 class="font-heading fw-bold mb-2" style="color:var(--text-main);">Nutrient Diagnostics</h3>
+					<small class="text-muted px-3">Enter laboratory soil sample results and target crop ID.</small>
 				</div>
 
 				<form method="POST" action="{{ url_for('fert_recommend') }}">
-					<div class="row">
-						<!-- Current Soil Nutrients -->
-						<div class="col-12 mb-4">
-							<h5 class="fw-bold text-primary mb-3">
-								<i class="fas fa-flask me-2"></i>Current Soil Nutrient Levels
+					<div class="row g-4">
+						<!-- Soil Nutrients -->
+						<div class="col-12 mb-2">
+							<h5 class="fw-bold mb-1 font-heading" style="color:var(--text-main);">
+								<i class="fas fa-flask me-2 text-primary-green"></i>Current Baselines
 							</h5>
+                            <div class="border-bottom pb-2" style="border-color: var(--border-light) !important;"></div>
 						</div>
 
-						<div class="col-md-4 mb-3">
-							<label for="Nitrogen" class="form-label-modern">
-								<i class="fas fa-flask me-2 text-primary"></i>Nitrogen (N)
+						<div class="col-md-4">
+							<label for="Nitrogen" class="form-label-custom">
+								<i class="fas fa-vial me-2 text-primary-green"></i>Nitrogen <span class="text-muted fw-normal">(N)</span>
 							</label>
-							<input type="number" class="form-control form-control-modern" id="Nitrogen"
-								   name="nitrogen" placeholder="Current N content (kg/ha)" required>
-							<small class="text-muted">Available nitrogen in soil</small>
+							<input type="number" class="form-control-custom w-100 border" id="Nitrogen"
+								   name="nitrogen" placeholder="kg/ha" required>
 						</div>
 
-						<div class="col-md-4 mb-3">
-							<label for="Phosphorous" class="form-label-modern">
-								<i class="fas fa-flask me-2 text-warning"></i>Phosphorous (P)
+						<div class="col-md-4">
+							<label for="Phosphorous" class="form-label-custom">
+								<i class="fas fa-vial me-2" style="color:#FFC800;"></i>Phosphorous <span class="text-muted fw-normal">(P)</span>
 							</label>
-							<input type="number" class="form-control form-control-modern" id="Phosphorous"
-								   name="phosphorous" placeholder="Current P content (kg/ha)" required>
-							<small class="text-muted">Available phosphorous in soil</small>
+							<input type="number" class="form-control-custom w-100 border" id="Phosphorous"
+								   name="phosphorous" placeholder="kg/ha" required>
 						</div>
 
-						<div class="col-md-4 mb-3">
-							<label for="Pottasium" class="form-label-modern">
-								<i class="fas fa-flask me-2 text-success"></i>Potassium (K)
+						<div class="col-md-4">
+							<label for="Pottasium" class="form-label-custom">
+								<i class="fas fa-vial me-2" style="color:var(--accent-blue);"></i>Potassium <span class="text-muted fw-normal">(K)</span>
 							</label>
-							<input type="number" class="form-control form-control-modern" id="Pottasium"
-								   name="pottasium" placeholder="Current K content (kg/ha)" required>
-							<small class="text-muted">Available potassium in soil</small>
+							<input type="number" class="form-control-custom w-100 border" id="Pottasium"
+								   name="pottasium" placeholder="kg/ha" required>
 						</div>
 
 						<!-- Crop Selection -->
-						<div class="col-12 mb-4 mt-4">
-							<h5 class="fw-bold text-success mb-3">
-								<i class="fas fa-seedling me-2"></i>Target Crop
+						<div class="col-12 mb-2 mt-5">
+							<h5 class="fw-bold mb-1 font-heading" style="color:var(--text-main);">
+								<i class="fas fa-seedling me-2 text-primary-green"></i>Target Crop
 							</h5>
+                            <div class="border-bottom pb-2" style="border-color: var(--border-light) !important;"></div>
 						</div>
 
-						<div class="col-md-12 mb-4">
-							<label for="crop" class="form-label-modern">
-								<i class="fas fa-wheat-awn me-2 text-success"></i>Select Your Crop
+						<div class="col-md-12">
+							<label for="crop" class="form-label-custom mb-2">
+								Select Cultivation Target
 							</label>
-							<select name="cropname" class="form-control form-control-modern" id="crop" required>
-								<option value="">Choose the crop you want to grow</option>
+							<select name="cropname" class="form-select-custom w-100 border" id="crop" required>
+								<option value="">Awaiting Crop Selection...</option>
 								<optgroup label="Cereals">
 									<option value="rice">Rice</option>
 									<option value="maize">Maize (Corn)</option>
@@ -129,68 +128,16 @@
 									<option value="coffee">Coffee</option>
 								</optgroup>
 							</select>
-							<small class="text-muted">Select the crop you plan to cultivate</small>
 						</div>
 					</div>
 
 					<!-- Submit Button -->
-					<div class="text-center">
-						<button type="submit" class="btn btn-modern btn-lg px-5">
-							<i class="fas fa-calculator me-2"></i>Get Fertilizer Recommendation
+					<div class="text-center mt-5">
+						<button type="submit" class="btn btn-primary-custom w-100 py-3 rounded-pill fw-bold shadow-sm" style="font-family: var(--font-heading); font-size:1.1rem;">
+							<i class="fas fa-calculator me-2"></i> INITIATE OPTIMIZATION
 						</button>
 					</div>
 				</form>
-			</div>
-
-			<!-- Benefits -->
-			<div class="mt-5" data-aos="fade-up">
-				<h4 class="text-center mb-4 fw-bold">Why Use Our Soil Optimizer?</h4>
-				<div class="row">
-					<div class="col-md-6 mb-3">
-						<div class="d-flex align-items-start">
-							<div class="bg-success bg-opacity-10 rounded-circle p-2 me-3 mt-1">
-								<i class="fas fa-check text-success"></i>
-							</div>
-							<div>
-								<h6 class="fw-bold">Precise Recommendations</h6>
-								<small class="text-muted">Get exact fertilizer types and quantities based on your soil's current nutrient status</small>
-							</div>
-						</div>
-					</div>
-					<div class="col-md-6 mb-3">
-						<div class="d-flex align-items-start">
-							<div class="bg-warning bg-opacity-10 rounded-circle p-2 me-3 mt-1">
-								<i class="fas fa-chart-line text-warning"></i>
-							</div>
-							<div>
-								<h6 class="fw-bold">Maximize Yield</h6>
-								<small class="text-muted">Optimize nutrient levels for maximum crop productivity and quality</small>
-							</div>
-						</div>
-					</div>
-					<div class="col-md-6 mb-3">
-						<div class="d-flex align-items-start">
-							<div class="bg-info bg-opacity-10 rounded-circle p-2 me-3 mt-1">
-								<i class="fas fa-coins text-info"></i>
-							</div>
-							<div>
-								<h6 class="fw-bold">Cost Effective</h6>
-								<small class="text-muted">Avoid over-fertilization and reduce unnecessary expenses</small>
-							</div>
-						</div>
-					</div>
-					<div class="col-md-6 mb-3">
-						<div class="d-flex align-items-start">
-							<div class="bg-success bg-opacity-10 rounded-circle p-2 me-3 mt-1">
-								<i class="fas fa-leaf text-success"></i>
-							</div>
-							<div>
-								<h6 class="fw-bold">Eco-Friendly</h6>
-								<small class="text-muted">Prevent soil degradation and environmental pollution</small>
-							</div>
-						</div>
-					</div>
-				</div>
 			</div>
 		</div>
 	</div>

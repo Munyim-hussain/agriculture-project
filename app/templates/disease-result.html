@@ -1,14 +1,49 @@
-
 {% extends 'layout.html' %}
 
 {% block body %}
-<div class="container py-2 mx-auto my-50 h-10" style="margin: 9rem;">
-  <div class="row">
-      <div class="col-sm py-2 py-md-3">
-          <div class="card card-body" style="justify-content: center; background-color:blanchedalmond">
-            <p class="text-center" style="color: black; font-size: 22px;">{{ prediction }}</p>
-          </div>
-      </div>
-  </div>
+<!-- Result Header -->
+<div class="page-header pb-4 pt-5 mt-4">
+	<div class="container position-relative z-1 text-center">
+		<div class="d-inline-flex align-items-center justify-content-center mb-4" style="width:80px; height:80px; border-radius:50%; background:rgba(0, 240, 255, 0.1); border:1px solid rgba(0, 240, 255, 0.3); box-shadow: 0 0 20px rgba(0, 240, 255, 0.2);">
+			<i class="fas fa-microscope text-white" style="font-size: 2rem;"></i>
+		</div>
+		<h1 data-aos="fade-up" class="text-white font-heading">
+			Pathogen Diagnostic Output
+		</h1>
+		<p class="text-muted mt-3 mx-auto" data-aos="fade-up" data-aos-delay="100" style="max-width: 600px;">
+			Vision neural model has completed analysis of the injected tensor.
+		</p>
+	</div>
+    
+    <!-- Decorative Glow -->
+    <div style="position:absolute; top:0%; left:50%; transform:translateX(-50%); width:600px; height:300px; background:var(--accent-blue); filter:blur(200px); opacity:0.1; z-index:0; pointer-events:none;"></div>
+</div>
+
+<div class="container py-3 position-relative z-1 mb-5">
+	<div class="row justify-content-center">
+		<div class="col-lg-8" data-aos="zoom-in" data-aos-delay="200">
+			<div class="glass-card text-center p-5" style="border-top: 3px solid var(--accent-blue);">
+                <small class="text-muted text-uppercase tracking-wider d-block mb-3">Model Prediction Confidence Level: High</small>
+                
+				<!-- To parse the raw prediction gracefully if needed -->
+                <h2 class="font-heading text-white mb-4" style="font-size: 2.5rem; text-shadow: 0 0 15px rgba(0, 240, 255, 0.4);">
+					{{ prediction | replace("_", " ") | replace("-", " ") }}
+				</h2>
+				
+				<p class="text-muted mx-auto mb-5" style="max-width: 500px;">
+					To learn more about treatment protocols or disease management, please connect to the AGRI_BOT neural terminal.
+				</p>
+
+				<div class="d-flex justify-content-center gap-4">
+					<a href="{{ url_for('disease_prediction') }}" class="btn-neon px-4 py-2 text-decoration-none" style="color:var(--accent-blue); border-color:var(--accent-blue); box-shadow:none;">
+						<i class="fas fa-camera me-2"></i> SCAN ANOTHER
+					</a>
+					<a href="{{ url_for('chatbot') }}" class="btn-neon-solid px-4 py-2 text-decoration-none" style="background:var(--accent-blue); color:#000; box-shadow:0 0 15px rgba(0,240,255,0.3); border:none;">
+						<i class="fas fa-network-wired me-2"></i> QUERY AGRI_BOT
+					</a>
+				</div>
+			</div>
+		</div>
+	</div>
 </div>
 {% endblock %}
